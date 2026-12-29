@@ -1,0 +1,15 @@
+on: push
+
+jobs:
+  test: &recursive2
+    runs-on: ubuntu-latest
+    steps:
+      - &recursive1
+        # ERROR
+        env: *recursive1
+        # GitHub stops reading at the alias above
+        run: *recursive2
+      - *recursive1
+      - *recursive2
+      - name: a step without run or uses
+permissions: {}

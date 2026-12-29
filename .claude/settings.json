@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "deny": ["Bash(python *)", "Bash(python3 *)"],
+    "defaultMode": "bypassPermissions"
+  }
+}

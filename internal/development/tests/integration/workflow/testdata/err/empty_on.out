@@ -1,0 +1,1 @@
+test.yaml:1:4: "on" defines no event trigger, and GitHub rejects the workflow file [empty-triggers]

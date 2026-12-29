@@ -1,0 +1,98 @@
+#:schema https://raw.githubusercontent.com/kjanat/kjanat/refs/heads/master/schemas/dprint.schema.json
+# format through npx @kjanat/fmt -- [files...]
+
+incremental = true
+newLineKind = "lf"
+useTabs     = false
+extends     = "https://raw.githubusercontent.com/kjanat/kjanat/refs/heads/master/configs/dprint.remote.json"
+excludes    = [
+  "**/testdata/**",
+  "internal/development/generators/event-triggers/sources/**",
+  "man/actionlint.1.md",
+  ".claude/**",
+  ".worktrees/**",
+  "**/targets.json",
+  "**/schemas/ruff/**",
+  "docs/releases/**/*.md"
+]
+
+[gofumpt]
+langVersion = "go1.27"
+modulePath  = "actionlint.kjanat.dev/v2"
+
+[gofumpt.extra]
+groupParams   = true
+balanceCalls  = true
+clotheReturns = true
+
+[exec]
+cwd = "${configDir}"
+
+[[exec.commands]]
+command = "rustfmt --edition 2024"
+exts    = ["rs"]
+
+[jsonSchemaSort]
+associations = ["**/*schema.json", "**/*.schema.json"]
+
+[shfmt]
+useTabs          = true
+binaryNextLine   = true
+switchCaseIndent = true
+
+[pwsh]
+braceStyle          = "sameLine"
+useTabs             = true
+keywordCasing       = true
+spaceAroundOperator = true
+spaceAroundPipe     = true
+spaceAfterSeparator = true
+
+[dockerfile]
+associations = ["Dockerfile", "Dockerfile.*"]
+
+[markdown]
+textWrap                        = "maintain"
+emphasisKind                    = "asterisks"
+"codeBlock.useTabs"             = false
+"codeBlock.preserveIndentation" = true
+"html.useTabs"                  = false
+
+[[markdown.overrides]]
+files    = ["**/AGENTS.md", "**/CLAUDE.md", "**/CHANGELOG.md", "**/CONTRIBUTING.md", "**/.rules"]
+textWrap = "never"
+
+[yaml]
+printWidth = 160
+
+[toml]
+configFile = "tombi.toml"
+
+[json]
+jsonTrailingCommaFiles         = ["**/.vscode/*.json", "**/.zed/{settings,tasks,debug}.json", "**/tsconfig*.json"]
+"packageJson.applyConventions" = true
+
+[typescript]
+quoteStyle                              = "preferSingle"
+useTabs                                 = true
+"module.sortImportDeclarations"         = "maintain"
+"importDeclaration.sortNamedImports"    = "maintain"
+"importDeclaration.sortTypeOnlyImports" = "inline"
+"module.sortExportDeclarations"         = "maintain"
+"exportDeclaration.sortNamedExports"    = "maintain"
+"exportDeclaration.sortTypeOnlyExports" = "inline"
+
+[markup]
+printWidth                 = 999
+useTabs                    = true
+"html.void.selfClosing"    = false
+formatComments             = true
+scriptIndent               = true
+styleIndent                = true
+doctypeKeywordCase         = "upper"
+strictSvelteAttr           = false
+svelteAttrShorthand        = true
+svelteDirectiveShorthand   = true
+ignoreCommentDirective     = "dprint-ignore"
+ignoreFileCommentDirective = "dprint-ignore-file"
+associations               = ["!**/*.svg"]

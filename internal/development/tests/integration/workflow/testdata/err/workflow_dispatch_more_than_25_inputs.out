@@ -1,0 +1,1 @@
+test.yaml:4:5: workflow_dispatch has 26 inputs, more than the 25 GitHub accepts. see https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#providing-inputs [events]

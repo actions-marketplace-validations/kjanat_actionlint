@@ -1,0 +1,16 @@
+on: push
+
+jobs:
+  caller1:
+    uses: ./.github/workflows/broken.yaml
+  caller2:
+    uses: ./.github/workflows/no_hook.yaml
+  caller3:
+    uses: ./.github/workflows/no_on.yaml
+  caller4:
+    uses: ./.github/workflows/broken_input.yaml
+    with:
+      empty_input:
+  caller5:
+    uses: ./.github/workflows/broken_secrets.yaml
+permissions: {}

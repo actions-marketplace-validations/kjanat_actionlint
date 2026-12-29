@@ -1,0 +1,20 @@
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start server
+        id: server
+        run: echo 'start'
+        background: true
+      - wait: server
+      - wait: [server]
+      - wait-all:
+      - cancel: server
+      # An expression-valued reference cannot be resolved statically, so it is skipped (not flagged).
+      - cancel: ${{ github.run_id }}
+      - parallel:
+          - run: echo a
+          - run: echo b
+permissions: {}
